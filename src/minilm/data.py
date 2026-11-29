@@ -1,4 +1,4 @@
-"""已有的 batch 采样逻辑。下一步练习：改成 NextTokenDataset。"""
+"""按位置提供 next-token 输入与目标窗口。"""
 
 import torch
 
@@ -10,7 +10,7 @@ class NextTokenDataset(torch.utils.data.Dataset):
         self.context_length = context_length
         self.len = len(token_ids) - context_length
         if context_length <= 0:
-            raise ValueError("context_length must >= 0")
+            raise ValueError("context_length must be > 0")
         if len(token_ids) < context_length + 1:
             raise ValueError(f"must be at least {context_length + 1} tokens")
 
