@@ -1,0 +1,29 @@
+# ~98.5M parameters with the current 8627-token vocabulary.
+# Train from scratch; do not resume a smaller model.
+# 128000 * 4 * 256 = 131072000 target tokens; time limit may stop sooner.
+seed: 42
+data:
+  path: data/literature
+  max_chars: 0
+  context_length: 256
+model:
+  hidden_dim: 768
+  heads: 12
+  layers: 12
+training:
+  batch_size: 4
+  steps: 128000
+  max_hours: 9.5
+  learning_rate: 0.0003
+  fixed_batch: false
+evaluation:
+  interval: 250
+  num_samples: 1024
+  max_chars: 0
+  patience: 20
+logging:
+  log_dir: runs
+  run_name: minilm-100m
+  interval: 20
+checkpoint:
+  interval: 250

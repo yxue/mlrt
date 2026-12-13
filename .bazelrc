@@ -1,0 +1,32 @@
+# ── Compiler Settings ─────────────────────────────────────────────────────────
+
+# Use C++17 standard
+build --cxxopt=-std=c++17
+build --host_cxxopt=-std=c++17
+
+# Enable all warnings and treat them as errors
+build --cxxopt=-Wall
+build --cxxopt=-Wextra
+build --cxxopt=-Werror
+
+# ── Optimization Profiles ────────────────────────────────────────────────────
+
+# Debug build (default)
+build:debug --compilation_mode=dbg
+build:debug --cxxopt=-O0
+
+# Optimized release build
+build:release --compilation_mode=opt
+build:release --cxxopt=-O3
+build:release --cxxopt=-DNDEBUG
+build:release --cxxopt=-march=native
+
+# ── Test Settings ─────────────────────────────────────────────────────────────
+
+test --test_output=errors
+test --test_verbose_timeout_warnings
+
+# ── Platform ──────────────────────────────────────────────────────────────────
+
+# macOS specific
+build --apple_platform_type=macos

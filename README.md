@@ -42,3 +42,16 @@ uv run --locked pytest -q
 
 Tests cover group advantages (sample standard deviation), the K3 KL estimator,
 per-token broadcasting, PPO clipping for both advantage signs, and gradients.
+
+## C++ inference
+
+See the [Bazel inference project](docs/inference.md) for build and test commands.
+The CLI is currently a stub.
+
+Open the [tokenization notebook](examples/llm/llm.ipynb) with
+`examples/llm/` as the working directory to read the bundled text files.
+The notebook also requires `tiktoken` for GPT-2 tokenization.
+
+On macOS, if libc++ reports an unsupported deployment target, run
+`bazel test //core:all //ops:all --macos_minimum_os=13.0`.
+Both test targets are currently placeholders without test cases.

@@ -1,0 +1,32 @@
+seed: 42
+
+data:
+  path: data/literature
+  max_chars: 0          # Use all 216 training books, not only the first million characters
+  context_length: 256
+
+model:
+  hidden_dim: 256
+  heads: 4
+  layers: 6
+
+training:
+  batch_size: 16
+  steps: 128000         # Total target, also when resuming; ~131.1M sampled target tokens
+  max_hours: 9.5       # Per invocation; checked after each step, then evaluate/save
+  learning_rate: 0.0003
+  fixed_batch: false
+
+evaluation:
+  interval: 250
+  num_samples: 1024
+  max_chars: 0
+  patience: 5         # Stop after 5 consecutive evaluations without improvement
+
+logging:
+  log_dir: runs
+  run_name: minilm-full
+  interval: 20
+
+checkpoint:
+  interval: 250       # last.pt periodically and at completion; best.pt when validation improves

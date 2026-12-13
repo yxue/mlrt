@@ -1,0 +1,29 @@
+# Larger model experiment: train from scratch, without --resume.
+# 128000 steps * 8 sequences * 256 tokens = 262144000 target tokens.
+# The 9.5-hour limit or early stopping may end training sooner.
+seed: 42
+data:
+  path: data/literature
+  max_chars: 0
+  context_length: 256
+model:
+  hidden_dim: 512
+  heads: 8
+  layers: 8
+training:
+  batch_size: 8
+  steps: 128000
+  max_hours: 9.5
+  learning_rate: 0.0003
+  fixed_batch: false
+evaluation:
+  interval: 250
+  num_samples: 1024
+  max_chars: 0
+  patience: 20
+logging:
+  log_dir: runs
+  run_name: minilm-34m
+  interval: 20
+checkpoint:
+  interval: 250

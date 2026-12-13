@@ -1,0 +1,29 @@
+# New-data continued pretraining: --init-from the previous best.pt.
+# Resume this run with last.pt; best.pt contains weights/tokenizer only.
+seed: 42
+data:
+  path: data/fineweb-edu-v2-1gb/txt
+  max_chars: 0
+  context_length: 256
+model:
+  hidden_dim: 768
+  heads: 12
+  layers: 12
+training:
+  batch_size: 4
+  steps: 20000
+  max_hours: 9.5
+  learning_rate: 0.0001
+  fixed_batch: false
+evaluation:
+  interval: 250
+  num_samples: 1024
+  max_chars: 0
+  patience: 20
+logging:
+  log_dir: runs
+  run_name: minilm-100m-fineweb
+  interval: 20
+checkpoint:
+  interval: 250
+  best_weights_only: true

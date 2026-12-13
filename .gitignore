@@ -47,3 +47,21 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
+
+# Locally prepared corpora
+/data/literature/
+/data/fineweb-edu-v2-1gb/
+
+# Local training metrics
+/runs/
+
+# Bazel output links
+/bazel-*
+
+# Editors and macOS
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
